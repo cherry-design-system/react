@@ -1,8 +1,10 @@
 /* ToggleGroup: segmented control. The border belongs to the group; items sit
    inside its padding box, so neither the 1px dividers (an inset shadow on
    each item after the first) nor the selected fill can cross it. In single
-   mode the fill is one pill under the items that slides (translate + scaleX
-   of a 1px bar, measured in JS) with the spring easing. */
+   mode the fill is one pill under the items that slides (translate + width,
+   measured in JS) with the spring easing. Not scaleX of a 1px bar: that bar
+   is snapped to device pixels before the transform, so at fractional zoom or
+   DPR the error is multiplied by the item width and the pill overshoots. */
 @layer cherry {
   .cherry-toggle-group {
     --_h: 32px;
@@ -35,14 +37,14 @@
     bottom: 0;
     left: 0;
     z-index: -1;
-    width: 1px;
+    width: var(--_w, 0px);
     background: var(--cherry-bg-muted);
-    transform-origin: left center;
-    transform: translateX(var(--_x, 0px)) scaleX(var(--_w, 0));
+    transform: translateX(var(--_x, 0px));
   }
   .cherry-toggle-group[data-ready] .cherry-toggle-group__indicator {
-    transition: transform var(--cherry-duration-base)
-      var(--cherry-easing-spring);
+    transition:
+      transform var(--cherry-duration-base) var(--cherry-easing-spring),
+      width var(--cherry-duration-base) var(--cherry-easing-spring);
   }
 
   .cherry-toggle-group__item {
@@ -71,6 +73,21 @@
   }
   .cherry-toggle-group__item + .cherry-toggle-group__item {
     box-shadow: inset 1px 0 0 var(--cherry-border-default);
+  }
+  /* Single: no divider beside the selected item (its own left line and the
+     next item's), as a native segmented control. The pill is measured in
+     whole pixels, so a line along its edge would show the sub-pixel
+     difference as a hairline gap or overlap. The lines hide only once the
+     pill has arrived (delayed by its slide); the ones it leaves come back
+     at once (the item's own transition has no box-shadow). */
+  .cherry-toggle-group__item + .cherry-toggle-group__item[aria-checked="true"],
+  .cherry-toggle-group__item[aria-checked="true"] + .cherry-toggle-group__item {
+    box-shadow: inset 1px 0 0 transparent;
+    transition:
+      background-color var(--cherry-duration-fast) var(--cherry-easing-standard),
+      color var(--cherry-duration-fast) var(--cherry-easing-standard),
+      box-shadow var(--cherry-duration-fast) var(--cherry-easing-standard)
+        var(--cherry-duration-base);
   }
   .cherry-toggle-group__item > svg {
     width: var(--_icon);

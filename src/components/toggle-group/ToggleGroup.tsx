@@ -125,11 +125,11 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
       const place = () => {
         const el = items().find((b) => b.dataset.value === selectedKey);
         if (!el) {
-          indicator.style.setProperty("--_w", "0");
+          indicator.style.setProperty("--_w", "0px");
           return;
         }
         indicator.style.setProperty("--_x", `${el.offsetLeft}px`);
-        indicator.style.setProperty("--_w", `${el.offsetWidth}`);
+        indicator.style.setProperty("--_w", `${el.offsetWidth}px`);
       };
       place();
       const observer =
