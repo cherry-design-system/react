@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-18
+
+### Fixed
+
+- `ToggleGroup`'s sliding pill matches its item at any browser zoom or display scale. It was a 1px bar stretched to the item's width, and the browser rounds that 1px to whole device pixels before stretching, so at 80% zoom (or 125% scaling) the pill came out a quarter wider than the item and ran into its neighbour. It now takes the item's width directly and still slides with the spring easing
+- No hairline gap or overlap where the `ToggleGroup` pill meets a divider. The dividers on both sides of the selected item hide, as in a native segmented control: they stay put while the pill slides and fade once it arrives, and the ones it leaves come back at once
+
 ## [2.1.0] - 2026-11-27
 
 ### Added
